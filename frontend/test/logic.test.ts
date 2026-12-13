@@ -300,3 +300,14 @@ describe("elapsed time", () => {
     expect(formatElapsed("garbage", now)).toBe("");
   });
 });
+
+import { formatDuration } from "../src/logic/format";
+
+describe("session durations", () => {
+  it("formats the time between connect and end", () => {
+    expect(formatDuration("2026-01-03T10:00:00Z", "2026-01-03T12:05:00Z")).toBe("2h 05m");
+    expect(formatDuration("2026-01-03T10:00:00Z", "2026-01-03T10:00:40Z")).toBe("40s");
+    expect(formatDuration("2026-01-01T10:00:00Z", "2026-01-03T12:00:00Z")).toBe("2d 2h");
+    expect(formatDuration("2026-01-03T10:00:00Z", "bad")).toBe("");
+  });
+});

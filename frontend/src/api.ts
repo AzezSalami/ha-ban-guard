@@ -10,6 +10,7 @@ import type {
   ImportPreview,
   Overview,
   SessionInfo,
+  SessionRecord,
   Settings,
   Status,
   WsError,
@@ -83,6 +84,14 @@ export class Api {
 
   disconnect(sessionId: string): Promise<void> {
     return this.call("disconnect", { session_id: sessionId });
+  }
+
+  sessionHistory(opts: {
+    limit?: number;
+    before?: string;
+    ip?: string;
+  }): Promise<{ enabled: boolean; retention_days: number; sessions: SessionRecord[] }> {
+    return this.call("session_history", opts);
   }
 
   history(ip: string): Promise<History> {

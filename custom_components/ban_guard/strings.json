@@ -65,11 +65,13 @@
           "log_retention_days": "Keep entries for",
           "log_max_entries": "Maximum entries",
           "log_successful_logins": "Log successful logins",
+          "log_session_history": "Keep session history",
           "log_blocked_requests": "Log blocked requests",
           "allowlist_refresh_minutes": "Re-resolve allowlisted hostnames every"
         },
         "data_description": {
           "log_successful_logins": "Record the address, browser and user of every sign-in through the login page. Reconnecting an already signed-in app or browser tab is not logged.",
+          "log_session_history": "Remember every app and browser connection: user, address, client, when it connected and why it ended. Stored only on this Home Assistant host and removed after the retention period above.",
           "log_blocked_requests": "At most one entry per address per minute.",
           "allowlist_refresh_minutes": "Hostname lookups use your system resolver, or DNS-over-HTTPS if enabled."
         }

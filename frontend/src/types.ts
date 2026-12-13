@@ -63,6 +63,7 @@ export interface Status {
   login_logging: boolean;
   session_closing: boolean;
   open_sessions: number;
+  session_history: boolean;
   ha_login_threshold: number | null;
   geoip: { enabled: boolean; loaded: boolean; edition: string; error: string | null };
   rdns: boolean;
@@ -95,6 +96,21 @@ export interface History {
   offenses: number;
   allowlisted: boolean;
   activity: ActivityEntry[];
+  sessions?: SessionRecord[];
+}
+
+export interface SessionRecord {
+  id: string;
+  ip: string;
+  user: string | null;
+  client_id: string | null;
+  client_name: string | null;
+  user_agent: string | null;
+  connected_at: string;
+  ended_at: string | null;
+  end_reason: "closed" | "disconnected" | "banned" | "untracked" | null;
+  ended_by: string | null;
+  country?: string | null;
 }
 
 export interface SessionInfo {

@@ -1,8 +1,9 @@
 import { LitElement, css, html, nothing } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 import type { Ctx } from "../context";
+import { describeClient } from "../logic/client";
 import { describeEnforcement } from "../logic/enforcement";
-import { flag, formatDateTime } from "../logic/format";
+import { flag, formatDateTime, formatDuration } from "../logic/format";
 import { shared } from "../styles";
 import type { History } from "../types";
 
@@ -127,6 +128,26 @@ export class BgDrawer extends LitElement {
                   </button>
                   <button @click=${() => this.unban(true)}>${t("drawer.allowlist_it")}</button>
                 </div>`
+              : nothing}
+            ${d.sessions?.length
+              ? html`<h2 class="history">${t("drawer.sessions")}</h2>
+                  <ol class="timeline">
+                    ${d.sessions.map(
+                      (s) => html`<li>
+                        <span class="chip">${t(`sessions.history.end.${s.end_reason ?? "closed"}`)}</span>
+                        <span class="muted">${formatDateTime(s.connected_at, language)}</span>
+                        <div class="small">
+                          ${[
+                            s.user,
+                            describeClient(s.client_id, s.client_name, s.user_agent).label,
+                            s.ended_at ? formatDuration(s.connected_at, s.ended_at) : "",
+                          ]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </div>
+                      </li>`,
+                    )}
+                  </ol>`
               : nothing}
             <h2 class="history">${t("drawer.history")}</h2>
             ${d.activity.length

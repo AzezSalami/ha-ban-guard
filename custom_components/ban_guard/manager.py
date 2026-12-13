@@ -49,6 +49,7 @@ from .const import (
     CONF_LOG_LOGINS,
     CONF_LOG_MAX_ENTRIES,
     CONF_LOG_RETENTION_DAYS,
+    CONF_LOG_SESSIONS,
     CONF_NOTIFY_ALLOWLISTED,
     CONF_NOTIFY_PERSISTENT,
     CONF_NPM_ACCESS_LIST_ID,
@@ -84,6 +85,14 @@ from .const import (
 from .enrichment import GeoIP, GeoIPError, Resolver
 from .guard import LockoutGuard
 from .ha_hook import BansDisabledError, Hook, HookIncompatibleError, check_compatibility
+from .history import (
+    END_BANNED,
+    END_CLOSED,
+    END_DISCONNECTED,
+    END_UNTRACKED,
+    SessionHistory,
+    SessionRecord,
+)
 from .iputil import (
     InvalidTargetError,
     IPAddress,
@@ -118,6 +127,7 @@ GEOIP_CHECK_INTERVAL = timedelta(days=1)
 HOOK_ERROR_LIMIT = 20
 HOOK_ERROR_WINDOW = 60.0
 MAX_TRACKED_SESSIONS = 5000
+SESSION_HISTORY_MAX = 2000
 
 
 @dataclass(slots=True)
@@ -179,6 +189,9 @@ class BanGuardManager:
             hass, STORAGE_VERSION, STORAGE_KEY_DATA, private=True
         )
         self.guard = LockoutGuard(hass)
+        self.session_history = SessionHistory(
+            hass, SESSION_HISTORY_MAX, int(self.options[CONF_LOG_RETENTION_DAYS])
+        )
         self.activity = ActivityLog(
             hass,
             int(self.options[CONF_LOG_MAX_ENTRIES]),
@@ -226,6 +239,7 @@ class BanGuardManager:
             _LOGGER.error("Invalid country rules, ignoring them")
             self.country_allow, self.country_deny = frozenset(), frozenset()
         self.activity.configure(int(opts[CONF_LOG_MAX_ENTRIES]), int(opts[CONF_LOG_RETENTION_DAYS]))
+        self.session_history.configure(SESSION_HISTORY_MAX, int(opts[CONF_LOG_RETENTION_DAYS]))
         self.resolver = Resolver(
             self.hass,
             rdns=bool(opts[CONF_RDNS_ENABLED]),
@@ -242,6 +256,7 @@ class BanGuardManager:
         """Load state and hook into HA."""
         await self._async_load()
         await self.activity.async_load()
+        await self.session_history.async_load()
         await self.guard.async_refresh()
         await self.guard.async_refresh_admins()
         await self._async_setup_hook()
@@ -337,6 +352,8 @@ class BanGuardManager:
             self.hook = None
         self.hook_status = "unloaded"
         self._sessions.clear()
+        self.session_history.end_all_open(END_UNTRACKED)
+        await self.session_history.async_save_now()
         await self.activity.async_save_now()
         await self._async_save()
 
@@ -647,6 +664,18 @@ class BanGuardManager:
             user_agent=sanitize_user_agent(agent if isinstance(agent, str) else None),
         )
         self._sessions[session.id] = session
+        if self.options[CONF_LOG_SESSIONS]:
+            self.session_history.start(
+                SessionRecord(
+                    id=session.id,
+                    ip=str(session.addr),
+                    connected_at=session.connected_at,
+                    user=session.user,
+                    client_id=session.client_id,
+                    client_name=session.client_name,
+                    user_agent=session.user_agent,
+                )
+            )
         # The request's task ends when the websocket closes: drop it right away.
         task = getattr(request, "task", None)
         if task is not None and hasattr(task, "add_done_callback"):
@@ -655,6 +684,7 @@ class BanGuardManager:
 
     @callback
     def _session_ended(self, session_id: str) -> None:
+        self.session_history.end(session_id, END_CLOSED)
         if self._sessions.pop(session_id, None) is not None:
             async_dispatcher_send(self.hass, SIGNAL_UPDATE)
 
@@ -663,6 +693,7 @@ class BanGuardManager:
         for key, session in list(self._sessions.items()):
             if session.closed:
                 del self._sessions[key]
+                self.session_history.end(key, END_CLOSED)
                 removed = True
         return removed
 
@@ -676,6 +707,7 @@ class BanGuardManager:
             addr = session.addr
             if session.closed:
                 del self._sessions[key]
+                self.session_history.end(key, END_CLOSED)
                 continue
             if not any(addr.version == n.version and addr in n for n in nets):
                 continue
@@ -683,6 +715,7 @@ class BanGuardManager:
                 continue
             self._close_transport(session)
             del self._sessions[key]
+            self.session_history.end(key, END_BANNED)
             closed[str(addr)] = closed.get(str(addr), 0) + 1
         for ip, count in closed.items():
             self.activity.add(ACT_BLOCKED, ip, detail=f"session_closed:{count}")
@@ -722,6 +755,17 @@ class BanGuardManager:
             )
         return rows
 
+    def session_history_view(
+        self, *, limit: int = 100, before: str | None = None, ip: str | None = None
+    ) -> list[dict[str, Any]]:
+        """Ended sessions, newest first, for the panel."""
+        rows = []
+        for record in self.session_history.entries(limit=limit, before=before, ip=ip):
+            data = record.as_dict()
+            data["country"] = self.country_of(record.ip)
+            rows.append(data)
+        return rows
+
     async def async_disconnect(
         self, session_id: str, *, user: str | None, current_transport: Any = None
     ) -> None:
@@ -729,16 +773,19 @@ class BanGuardManager:
         session = self._sessions.get(session_id)
         if session is None or session.closed:
             self._sessions.pop(session_id, None)
+            self.session_history.end(session_id, END_CLOSED)
             raise BanGuardError("session_not_found")
         if current_transport is not None and session.transport is current_transport:
             raise BanGuardError("session_current")
         self._close_transport(session)
         del self._sessions[session_id]
+        name = await self._async_user_name(user)
+        self.session_history.end(session_id, END_DISCONNECTED, ended_by=name)
         self.activity.add(
             ACT_BLOCKED,
             str(session.addr),
             detail="session_disconnected",
-            user=await self._async_user_name(user),
+            user=name,
         )
         async_dispatcher_send(self.hass, SIGNAL_UPDATE)
 
@@ -1053,6 +1100,7 @@ class BanGuardManager:
             self.hook.install()
             await self._async_reconcile_yaml()
         self.activity.purge()
+        self.session_history.purge()
         self._prune_failures(dt_util.utcnow())
         if self._prune_sessions():
             async_dispatcher_send(self.hass, SIGNAL_UPDATE)
@@ -1252,6 +1300,7 @@ class BanGuardManager:
                 and self.options[CONF_LOG_LOGINS]
             ),
             "open_sessions": len(self._sessions),
+            "session_history": bool(self.options[CONF_LOG_SESSIONS]),
             "session_closing": bool(
                 self.hook_active_flag
                 and self.hook is not None
@@ -1288,6 +1337,7 @@ class BanGuardManager:
             "offenses": offense.count if offense else 0,
             "allowlisted": self._is_allowlisted_text(key),
             "activity": [e.as_dict() for e in self.activity.entries(ip=key, limit=200)],
+            "sessions": self.session_history_view(ip=key, limit=20),
         }
 
     def _is_allowlisted_text(self, key: str) -> bool:

@@ -66,6 +66,7 @@ async def async_get_config_entry_diagnostics(
             "active_bans": len(manager.active_bans()),
             "allowlist": len(manager.allow),
             "activity_entries": len(manager.activity),
+            "session_history_entries": len(manager.session_history),
             "offenses": len(manager.offenses),
         },
         "bans": [b.as_dict() for b in manager.bans.values()],

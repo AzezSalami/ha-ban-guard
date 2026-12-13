@@ -6,6 +6,7 @@ import { describeClient } from "../logic/client";
 import { flag, formatDateTime, formatElapsed } from "../logic/format";
 import { shared } from "../styles";
 import type { SessionInfo } from "../types";
+import "./session-history";
 
 /** Live list of open, authenticated sessions (app and browser connections). */
 @customElement("bg-sessions")
@@ -196,7 +197,8 @@ export class BgSessions extends LitElement {
             <p>${t("sessions.empty_body")}</p>
           </div>`}
       <p class="help">${t("sessions.privacy")}</p>
-    </ha-card>`;
+    </ha-card>
+    <bg-session-history .ctx=${this.ctx} .revision=${this.revision}></bg-session-history>`;
   }
 
   static override styles = [

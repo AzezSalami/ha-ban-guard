@@ -113,7 +113,8 @@
     "no_history": "No recorded activity for this address.",
     "rdns_off": "Reverse DNS is off",
     "allowlist_it": "Unban and allowlist",
-    "enforcement": "Enforcement"
+    "enforcement": "Enforcement",
+    "sessions": "Recent sessions"
   },
   "allowlist": {
     "add": "Add entry",
@@ -284,6 +285,24 @@
     "empty_body": "Apps and browsers that are signed in to Home Assistant appear here while they are connected.",
     "unavailable_title": "Session tracking is not available",
     "unavailable_body": "This Home Assistant version or configuration does not let Ban Guard see open sessions. Banning still works.",
-    "privacy": "Sessions are kept in memory only, are never stored or sent anywhere, and the list starts empty after a restart."
+    "privacy": "The list of open sessions is kept in memory only and starts empty after a restart. Nothing is sent anywhere.",
+    "history": {
+      "title": "Session history",
+      "search": "Search session history",
+      "col_connected": "Connected at",
+      "col_duration": "Duration",
+      "col_ended": "Ended",
+      "by": "by {user}",
+      "empty": "No past sessions yet. Sessions appear here once they end.",
+      "no_match": "No past sessions match your search.",
+      "off": "Session history is turned off in Ban Guard's options, so new sessions are not recorded.",
+      "privacy": "Past sessions are stored only on this Home Assistant host and removed after {days} days.",
+      "end": {
+        "closed": "Closed",
+        "disconnected": "Disconnected",
+        "banned": "Banned",
+        "untracked": "Restart"
+      }
+    }
   }
 }

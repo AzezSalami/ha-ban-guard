@@ -104,6 +104,7 @@ def async_register_websocket(hass: HomeAssistant) -> None:
         ws_npm_sync,
         ws_sessions,
         ws_disconnect,
+        ws_session_history,
     ):
         websocket_api.async_register_command(hass, command)
 
@@ -494,3 +495,33 @@ async def ws_disconnect(
         msg["session_id"], user=connection.user.id, current_transport=_current_transport()
     )
     connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "ban_guard/session_history",
+        vol.Optional("limit", default=100): vol.All(int, vol.Range(min=1, max=500)),
+        vol.Optional("before"): str,
+        vol.Optional("ip"): str,
+    }
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+@_with_manager
+async def ws_session_history(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+    manager: BanGuardManager,
+) -> None:
+    """Page through ended sessions."""
+    connection.send_result(
+        msg["id"],
+        {
+            "enabled": manager.status()["session_history"],
+            "retention_days": int(manager.session_history.retention.days),
+            "sessions": manager.session_history_view(
+                limit=msg["limit"], before=msg.get("before"), ip=msg.get("ip")
+            ),
+        },
+    )

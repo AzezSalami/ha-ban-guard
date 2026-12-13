@@ -15,6 +15,7 @@ STORAGE_VERSION: Final = 1
 STORAGE_KEY_DATA: Final = f"{DOMAIN}.data"
 STORAGE_KEY_ACTIVITY: Final = f"{DOMAIN}.activity"
 STORAGE_KEY_SECRET: Final = f"{DOMAIN}.secret"
+STORAGE_KEY_SESSIONS: Final = f"{DOMAIN}.sessions"
 
 PANEL_URL_PATH: Final = "ban-guard"
 PANEL_COMPONENT: Final = "ban-guard-panel"
@@ -69,6 +70,7 @@ CONF_LOG_RETENTION_DAYS: Final = "log_retention_days"
 CONF_LOG_MAX_ENTRIES: Final = "log_max_entries"
 CONF_LOG_BLOCKED: Final = "log_blocked_requests"
 CONF_LOG_LOGINS: Final = "log_successful_logins"
+CONF_LOG_SESSIONS: Final = "log_session_history"
 CONF_ALLOWLIST_REFRESH_MINUTES: Final = "allowlist_refresh_minutes"
 CONF_GEOIP_ENABLED: Final = "geoip_enabled"
 CONF_GEOIP_EDITION: Final = "geoip_edition"
@@ -104,6 +106,7 @@ DEFAULT_OPTIONS: Final[dict[str, object]] = {
     CONF_LOG_MAX_ENTRIES: 5000,
     CONF_LOG_BLOCKED: True,
     CONF_LOG_LOGINS: True,
+    CONF_LOG_SESSIONS: True,
     CONF_ALLOWLIST_REFRESH_MINUTES: 30,
     CONF_GEOIP_ENABLED: False,
     CONF_GEOIP_EDITION: GEOIP_EDITION_COUNTRY,

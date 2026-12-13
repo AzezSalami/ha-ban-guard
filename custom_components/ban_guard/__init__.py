@@ -67,8 +67,14 @@ async def async_remove_entry(hass: HomeAssistant, entry: BanGuardConfigEntry) ->
         STORAGE_KEY_ACTIVITY,
         STORAGE_KEY_DATA,
         STORAGE_KEY_SECRET,
+        STORAGE_KEY_SESSIONS,
         STORAGE_VERSION,
     )
 
-    for key in (STORAGE_KEY_DATA, STORAGE_KEY_ACTIVITY, STORAGE_KEY_SECRET):
+    for key in (
+        STORAGE_KEY_DATA,
+        STORAGE_KEY_ACTIVITY,
+        STORAGE_KEY_SECRET,
+        STORAGE_KEY_SESSIONS,
+    ):
         await Store[dict[str, object]](hass, STORAGE_VERSION, key).async_remove()

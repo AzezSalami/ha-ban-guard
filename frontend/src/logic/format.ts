@@ -82,6 +82,12 @@ export function formatElapsed(fromIso: string, now: number): string {
   return `${total}s`;
 }
 
+/** Length of a session between two ISO timestamps, in the same compact form. */
+export function formatDuration(fromIso: string, toIso: string): string {
+  const end = Date.parse(toIso);
+  return Number.isNaN(end) ? "" : formatElapsed(fromIso, end);
+}
+
 export function downloadName(prefix: string, now: Date): string {
   const stamp = now.toISOString().slice(0, 19).replace(/[:T]/g, "-");
   return `${prefix}-${stamp}.json`;
