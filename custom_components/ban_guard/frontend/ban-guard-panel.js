@@ -876,7 +876,7 @@ var N = o`
     }
   }
 `;
-// \0@oxc-project+runtime@0.160.0/helpers/esm/decorate.js
+// \0@oxc-project+runtime@0.161.0/helpers/esm/decorate.js
 function P(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
