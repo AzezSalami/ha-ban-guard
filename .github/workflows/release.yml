@@ -23,7 +23,7 @@ jobs:
       tag_name: ${{ steps.rp.outputs.tag_name }}
     steps:
       - id: rp
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
           # A GitHub App / fine-grained token lets the release PR trigger CI.
           # Falls back to GITHUB_TOKEN (then CI must be run manually on the PR).
