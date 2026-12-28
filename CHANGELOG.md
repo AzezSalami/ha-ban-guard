@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/AzezSalami/ha-ban-guard/compare/v1.4.0...v1.5.0) (2026-12-28)
+
+
+### Features
+
+* keep a history of past sessions ([39143ac](https://github.com/AzezSalami/ha-ban-guard/commit/39143acb0f2a7a0ab2138280e68fc0aa73c2707c))
+
 ## [1.4.0](https://github.com/AzezSalami/ha-ban-guard/compare/v1.3.0...v1.4.0) (2026-11-24)
 
 
