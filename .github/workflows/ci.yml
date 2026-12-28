@@ -64,6 +64,11 @@ jobs:
           cache: pip
           cache-dependency-path: ${{ matrix.requirements }}
       - run: pip install -r ${{ matrix.requirements }}
+      # The test harness patches habluetooth internals but doesn't pin it, so pip
+      # picks the newest release. Use the version this Home Assistant ships with.
+      - name: Install Home Assistant's own habluetooth version
+        run: |
+          pip install habluetooth -c "$(python -c 'import homeassistant; print(homeassistant.__path__[0])')/package_constraints.txt"
       - run: python -m pytest -p no:cacheprovider ${{ matrix.coverage }}
 
   frontend:

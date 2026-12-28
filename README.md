@@ -115,6 +115,7 @@ For Nginx Proxy Manager, create an access list dedicated to Ban Guard and attach
 
 ```bash
 pip install -r requirements_test.txt -r requirements_lint.txt
+pip install habluetooth -c "$(python -c 'import homeassistant; print(homeassistant.__path__[0])')/package_constraints.txt"
 pytest --cov
 ruff check . && ruff format --check . && mypy
 cd frontend && npm ci && npm run check && npm run build

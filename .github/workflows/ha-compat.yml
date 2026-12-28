@@ -40,6 +40,8 @@ jobs:
         run: |
           set -o pipefail
           pip install "pytest-homeassistant-custom-component==${HARNESS}" 2>&1 | tail -5
+          # Same habluetooth step as in ci.yml.
+          pip install habluetooth -c "$(python -c 'import homeassistant; print(homeassistant.__path__[0])')/package_constraints.txt" 2>&1 | tail -3
           python -m pytest -p no:cacheprovider -q 2>&1 | tee pytest.log
       - name: Open PR raising the tested version
         if: steps.versions.outputs.newer == 'true' && steps.tests.outcome == 'success'
@@ -100,6 +102,8 @@ jobs:
           set -o pipefail
           pip install -r requirements_test.txt 2>&1 | tail -3
           pip install --upgrade "homeassistant==${BETA}" 2>&1 | tail -3
+          # Same habluetooth step as in ci.yml.
+          pip install habluetooth -c "$(python -c 'import homeassistant; print(homeassistant.__path__[0])')/package_constraints.txt" 2>&1 | tail -3
           python -m pytest -p no:cacheprovider -q 2>&1 | tee pytest.log
       - name: Open issue with the failure log
         if: steps.versions.outputs.beta != '' && steps.tests.outcome == 'failure'
