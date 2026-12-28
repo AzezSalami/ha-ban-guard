@@ -1,35 +1,37 @@
 // node_modules/@lit/reactive-element/css-tag.js
-var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, n = Symbol(), r = /* @__PURE__ */ new WeakMap(), i = class {
-	constructor(e, t, r) {
-		if (this._$cssResult$ = !0, r !== n) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+var d = globalThis, ie = d.ShadowRoot && (d.ShadyCSS === void 0 || d.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, oe = Symbol(), le = /* @__PURE__ */ new WeakMap(), i = class {
+	constructor(e, t, n) {
+		if (this._$cssResult$ = !0, n !== oe) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
 		this.cssText = e, this.t = t;
 	}
 	get styleSheet() {
-		let e = this.o, n = this.t;
-		if (t && e === void 0) {
-			let t = n !== void 0 && n.length === 1;
-			t && (e = r.get(n)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), t && r.set(n, e));
+		let e = this.o, t = this.t;
+		if (ie && e === void 0) {
+			let n = t !== void 0 && t.length === 1;
+			n && (e = le.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), n && le.set(t, e));
 		}
 		return e;
 	}
 	toString() {
 		return this.cssText;
 	}
-}, a = (e) => new i(typeof e == "string" ? e : e + "", void 0, n), o = (e, ...t) => new i(e.length === 1 ? e[0] : t.reduce((t, n, r) => t + ((e) => {
+}, a = (e) => new i(typeof e == "string" ? e : e + "", void 0, oe), o = (e, ...t) => new i(e.length === 1 ? e[0] : t.reduce((t, n, r) => t + ((e) => {
 	if (!0 === e._$cssResult$) return e.cssText;
 	if (typeof e == "number") return e;
 	throw Error("Value passed to 'css' function must be a 'css' function result: " + e + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
-})(n) + e[r + 1], e[0]), e, n), s = (n, r) => {
-	if (t) n.adoptedStyleSheets = r.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
-	else for (let t of r) {
-		let r = document.createElement("style"), i = e.litNonce;
-		i !== void 0 && r.setAttribute("nonce", i), r.textContent = t.cssText, n.appendChild(r);
+})(n) + e[r + 1], e[0]), e, oe), s = (e, t) => {
+	if (ie) e.adoptedStyleSheets = t.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
+	else for (let n of t) {
+		let t = document.createElement("style"), r = d.litNonce;
+		r !== void 0 && t.setAttribute("nonce", r), t.textContent = n.cssText, e.appendChild(t);
 	}
-}, c = t ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((e) => {
+}, c = ie ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((e) => {
 	let t = "";
 	for (let n of e.cssRules) t += n.cssText;
 	return a(t);
-})(e) : e, { is: l, defineProperty: u, getOwnPropertyDescriptor: ee, getOwnPropertyNames: te, getOwnPropertySymbols: ne, getPrototypeOf: re } = Object, d = globalThis, ie = d.trustedTypes, ae = ie ? ie.emptyScript : "", oe = d.reactiveElementPolyfillSupport, f = (e, t) => e, p = {
+})(e) : e, 
+// node_modules/@lit/reactive-element/reactive-element.js
+{ is: l, defineProperty: u, getOwnPropertyDescriptor: ee, getOwnPropertyNames: te, getOwnPropertySymbols: ne, getPrototypeOf: re } = Object, e = globalThis, t = e.trustedTypes, ae = t ? t.emptyScript : "", n = e.reactiveElementPolyfillSupport, f = (e, t) => e, p = {
 	toAttribute(e, t) {
 		switch (t) {
 			case Boolean:
@@ -66,7 +68,7 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 	useDefault: !1,
 	hasChanged: se
 };
-Symbol.metadata ??= Symbol("metadata"), d.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+Symbol.metadata ??= Symbol("metadata"), e.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
 var m = class extends HTMLElement {
 	static addInitializer(e) {
 		this._$Ei(), (this.l ??= []).push(e);
@@ -223,7 +225,7 @@ var m = class extends HTMLElement {
 		}
 		let e = !1, t = this._$AL;
 		try {
-			e = this.shouldUpdate(t), e ? (this.willUpdate(t), this._$EO?.forEach((e) => e.hostUpdate?.()), this.update(t)) : this._$EM();
+			(e = this.shouldUpdate(t)) ? (this.willUpdate(t), this._$EO?.forEach((e) => e.hostUpdate?.()), this.update(t)) : this._$EM();
 		} catch (t) {
 			throw e = !1, this._$EM(), t;
 		}
@@ -251,51 +253,52 @@ var m = class extends HTMLElement {
 	updated(e) {}
 	firstUpdated(e) {}
 };
-m.elementStyles = [], m.shadowRootOptions = { mode: "open" }, m[f("elementProperties")] = /* @__PURE__ */ new Map(), m[f("finalized")] = /* @__PURE__ */ new Map(), oe?.({ ReactiveElement: m }), (d.reactiveElementVersions ??= []).push("2.1.2");
+m.elementStyles = [], m.shadowRootOptions = { mode: "open" }, m[f("elementProperties")] = /* @__PURE__ */ new Map(), m[f("finalized")] = /* @__PURE__ */ new Map(), n?.({ ReactiveElement: m }), (e.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var le = globalThis, ue = (e) => e, de = le.trustedTypes, fe = de ? de.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, pe = "$lit$", h = `lit$${Math.random().toFixed(9).slice(2)}$`, me = "?" + h, he = `<${me}>`, g = document, _ = () => g.createComment(""), v = (e) => e === null || typeof e != "object" && typeof e != "function", ge = Array.isArray, _e = (e) => ge(e) || typeof e?.[Symbol.iterator] == "function", ve = "[ 	\n\f\r]", y = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, ye = /-->/g, be = />/g, b = RegExp(`>|${ve}(?:([^\\s"'>=/]+)(${ve}*=${ve}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), xe = /'/g, Se = /"/g, Ce = /^(?:script|style|textarea|title)$/i, we = (e) => (t, ...n) => ({
+var r = globalThis, ue = (e) => e, de = r.trustedTypes, et = de ? de.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, tt = "$lit$", h = `lit$${Math.random().toFixed(9).slice(2)}$`, nt = "?" + h, rt = `<${nt}>`, g = document, _ = () => g.createComment(""), v = (e) => e === null || typeof e != "object" && typeof e != "function", it = Array.isArray, at = "[ 	\n\f\r]", y = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, ot = /-->/g, st = />/g, b = RegExp(`>|${at}(?:([^\\s"'>=/]+)(${at}*=${at}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), ct = /'/g, lt = /"/g, ut = /^(?:script|style|textarea|title)$/i, dt = (e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}), x = we(1), Te = we(2), S = Symbol.for("lit-noChange"), C = Symbol.for("lit-nothing"), Ee = /* @__PURE__ */ new WeakMap(), w = g.createTreeWalker(g, 129);
-function De(e, t) {
-	if (!ge(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return fe === void 0 ? t : fe.createHTML(t);
+}), x = dt(1), en = dt(2), S = Symbol.for("lit-noChange"), C = Symbol.for("lit-nothing"), tn = /* @__PURE__ */ new WeakMap(), w = g.createTreeWalker(g, 129);
+function nn(e, t) {
+	if (!it(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+	return et === void 0 ? t : et.createHTML(t);
 }
-var Oe = (e, t) => {
+var rn = (e, t) => {
 	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = y;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === y ? c[1] === "!--" ? o = ye : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = b) : (Ce.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = b) : o = be : o === b ? c[0] === ">" ? (o = i ?? y, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? b : c[3] === "\"" ? Se : xe) : o === Se || o === xe ? o = b : o === ye || o === be ? o = y : (o = b, i = void 0);
+		for (; u < n.length && (o.lastIndex = u, (c = o.exec(n)) !== null);) u = o.lastIndex, o === y ? c[1] === "!--" ? o = ot : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = b) : (ut.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = b) : o = st : o === b ? c[0] === ">" ? (o = i ?? y, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? b : c[3] === "\"" ? lt : ct) : o === lt || o === ct ? o = b : o === ot || o === st ? o = y : (o = b, i = void 0);
 		let ee = o === b && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === y ? n + he : l >= 0 ? (r.push(s), n.slice(0, l) + pe + n.slice(l) + h + ee) : n + h + (l === -2 ? t : ee);
+		a += o === y ? n + rt : l >= 0 ? (r.push(s), n.slice(0, l) + tt + n.slice(l) + h + ee) : n + h + (l === -2 ? t : ee);
 	}
-	return [De(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, ke = class e {
+	return [nn(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+}, an = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = Oe(t, n);
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = rn(t, n);
 		if (this.el = e.createElement(l, r), w.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
 		for (; (i = w.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(pe)) {
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(tt)) {
 					let t = u[o++], n = i.getAttribute(e).split(h), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? Me : r[1] === "?" ? Ne : r[1] === "@" ? Pe : E
+						ctor: r[1] === "." ? cn : r[1] === "?" ? ln : r[1] === "@" ? un : E
 					}), i.removeAttribute(e);
 				} else e.startsWith(h) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (Ce.test(i.tagName)) {
+				if (ut.test(i.tagName)) {
 					let e = i.textContent.split(h), t = e.length - 1;
 					if (t > 0) {
 						i.textContent = de ? de.emptyScript : "";
@@ -307,7 +310,7 @@ var Oe = (e, t) => {
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === me) c.push({
+				if (i.data === nt) c.push({
 					type: 2,
 					index: a
 				});
@@ -330,9 +333,9 @@ var Oe = (e, t) => {
 function T(e, t, n = e, r) {
 	if (t === S) return t;
 	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = v(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = T(e, i._$AS(e, t.values), i, r)), t;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e))._$AT(e, n, r), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = T(e, i._$AS(e, t.values), i, r)), t;
 }
-var Ae = class {
+var on = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -349,7 +352,7 @@ var Ae = class {
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new je(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Fe(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new sn(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new dn(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
 			a !== s?.index && (i = w.nextNode(), a++);
 		}
@@ -359,7 +362,7 @@ var Ae = class {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, je = class e {
+}, sn = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
@@ -377,7 +380,7 @@ var Ae = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = T(this, e, t), v(e) ? e === C || e == null || e === "" ? (this._$AH !== C && this._$AR(), this._$AH = C) : e !== this._$AH && e !== S && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? _e(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = T(this, e, t), v(e) ? e === C || e == null || e === "" ? (this._$AH !== C && this._$AR(), this._$AH = C) : e !== this._$AH && e !== S && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? ((e) => it(e) || typeof e?.[Symbol.iterator] == "function")(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -389,19 +392,19 @@ var Ae = class {
 		this._$AH !== C && v(this._$AH) ? this._$AA.nextSibling.data = e : this.T(g.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = ke.createElement(De(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = an.createElement(nn(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new Ae(r, this), n = e.u(this.options);
+			let e = new on(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = Ee.get(e.strings);
-		return t === void 0 && Ee.set(e.strings, t = new ke(e)), t;
+		let t = tn.get(e.strings);
+		return t === void 0 && tn.set(e.strings, t = new an(e)), t;
 	}
 	k(t) {
-		ge(this._$AH) || (this._$AH = [], this._$AR());
+		it(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
 		for (let a of t) i === n.length ? n.push(r = new e(this.O(_()), this.O(_()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
@@ -427,31 +430,31 @@ var Ae = class {
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = T(this, e, t, 0), a = !v(e) || e !== this._$AH && e !== S, a && (this._$AH = e);
+		if (i === void 0) e = T(this, e, t, 0), (a = !v(e) || e !== this._$AH && e !== S) && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = T(this, r[n + o], t, o), s === S && (s = this._$AH[o]), a ||= !v(s) || s !== this._$AH[o], s === C ? e = C : e !== C && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) (s = T(this, r[n + o], t, o)) === S && (s = this._$AH[o]), a ||= !v(s) || s !== this._$AH[o], s === C ? e = C : e !== C && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
 		e === C ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, Me = class extends E {
+}, cn = class extends E {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
 		this.element[this.name] = e === C ? void 0 : e;
 	}
-}, Ne = class extends E {
+}, ln = class extends E {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
 		this.element.toggleAttribute(this.name, !!e && e !== C);
 	}
-}, Pe = class extends E {
+}, un = class extends E {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
@@ -463,7 +466,7 @@ var Ae = class {
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, Fe = class {
+}, dn = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -474,15 +477,17 @@ var Ae = class {
 		T(this, e);
 	}
 };
-(0, le.litHtmlPolyfillSupport)?.(ke, je), (le.litHtmlVersions ??= []).push("3.3.3");
-var Ie = (e, t, n) => {
+(0, r.litHtmlPolyfillSupport)?.(an, sn), (r.litHtmlVersions ??= []).push("3.3.3");
+var er = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new je(t.insertBefore(_(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new sn(t.insertBefore(_(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, Le = globalThis, D = class extends m {
+}, 
+// node_modules/lit-element/lit-element.js
+tr = globalThis, D = class extends m {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -492,7 +497,7 @@ var Ie = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Ie(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = er(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -504,19 +509,21 @@ var Ie = (e, t, n) => {
 		return S;
 	}
 };
-D._$litElement$ = !0, D.finalized = !0, Le.litElementHydrateSupport?.({ LitElement: D }), (0, Le.litElementPolyfillSupport)?.({ LitElement: D }), (Le.litElementVersions ??= []).push("4.2.2");
+D._$litElement$ = !0, D.finalized = !0, tr.litElementHydrateSupport?.({ LitElement: D }), (0, tr.litElementPolyfillSupport)?.({ LitElement: D }), (tr.litElementVersions ??= []).push("4.2.2");
 // node_modules/@lit/reactive-element/decorators/custom-element.js
 var O = (e) => (t, n) => {
 	n === void 0 ? customElements.define(e, t) : n.addInitializer(() => {
 		customElements.define(e, t);
 	});
-}, Re = {
+}, 
+// node_modules/@lit/reactive-element/decorators/property.js
+nr = {
 	attribute: !0,
 	type: String,
 	converter: p,
 	reflect: !1,
 	hasChanged: se
-}, ze = (e = Re, t, n) => {
+}, rr = (e = nr, t, n) => {
 	let { kind: r, metadata: i } = n, a = globalThis.litPropertyMetadata.get(i);
 	if (a === void 0 && globalThis.litPropertyMetadata.set(i, a = /* @__PURE__ */ new Map()), r === "setter" && ((e = Object.create(e)).wrapped = !0), a.set(n.name, e), r === "accessor") {
 		let { name: r } = n;
@@ -540,7 +547,7 @@ var O = (e) => (t, n) => {
 	throw Error("Unsupported decorator location: " + r);
 };
 function k(e) {
-	return (t, n) => typeof n == "object" ? ze(e, t, n) : ((e, t, n) => {
+	return (t, n) => typeof n == "object" ? rr(e, t, n) : ((e, t, n) => {
 		let r = t.hasOwnProperty(n);
 		return t.constructor.createProperty(n, e), r ? Object.getOwnPropertyDescriptor(t, n) : void 0;
 	})(e, t, n);
@@ -554,7 +561,7 @@ function A(e) {
 	});
 }
 // node_modules/@lit/reactive-element/decorators/base.js
-var Be = (e, t, n) => (n.configurable = !0, n.enumerable = !0, Reflect.decorate && typeof t != "object" && Object.defineProperty(e, t, n), n);
+var ir = (e, t, n) => (n.configurable = !0, n.enumerable = !0, Reflect.decorate && typeof t != "object" && Object.defineProperty(e, t, n), n);
 // node_modules/@lit/reactive-element/decorators/query.js
 function j(e, t) {
 	return (n, r, i) => {
@@ -571,18 +578,18 @@ function j(e, t) {
 					}
 				};
 			})();
-			return Be(n, r, { get() {
+			return ir(n, r, { get() {
 				let n = e.call(this);
-				return n === void 0 && (n = a(this), (n !== null || this.hasUpdated) && t.call(this, n)), n;
+				return n === void 0 && ((n = a(this)) !== null || this.hasUpdated) && t.call(this, n), n;
 			} });
 		}
-		return Be(n, r, { get() {
+		return ir(n, r, { get() {
 			return a(this);
 		} });
 	};
 }
 // src/api.ts
-var Ve = class {
+var ar = class {
 	constructor(e) {
 		this.hass = e;
 	}
@@ -662,12 +669,12 @@ var Ve = class {
 	}
 };
 function M(e, t) {
-	let n = e, r = n?.translation_key ?? n?.code;
-	if (r) {
-		let e = t(`errors.${r}`, n?.translation_placeholders ?? {});
-		if (e !== `errors.${r}`) return e;
+	let n = e?.translation_key ?? e?.code;
+	if (n) {
+		let r = t(`errors.${n}`, e?.translation_placeholders ?? {});
+		if (r !== `errors.${n}`) return r;
 	}
-	return t("common.error", { message: n?.message ?? (e instanceof Error ? e.message : String(e)) });
+	return t("common.error", { message: e?.message ?? (e instanceof Error ? e.message : String(e)) });
 }
 // src/styles.ts
 var N = o`
@@ -876,7 +883,7 @@ var N = o`
     }
   }
 `;
-// \0@oxc-project+runtime@0.161.0/helpers/esm/decorate.js
+// \0@oxc-project+runtime@0.164.0/helpers/esm/decorate.js
 function P(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -927,7 +934,7 @@ var F = class extends D {
 	}
 };
 P([k()], F.prototype, "heading", void 0), P([k({ type: Boolean })], F.prototype, "open", void 0), P([j("dialog")], F.prototype, "dialog", void 0), F = P([O("bg-dialog")], F);
-var He = class extends D {
+var or = class extends D {
 	constructor(...e) {
 		super(...e), this.options = null, this.resolve = null;
 	}
@@ -961,20 +968,20 @@ var He = class extends D {
 		this.styles = [N];
 	}
 };
-P([k({ attribute: !1 })], He.prototype, "options", void 0), He = P([O("bg-confirm")], He);
+P([k({ attribute: !1 })], or.prototype, "options", void 0), or = P([O("bg-confirm")], or);
 // src/logic/client.ts
-var Ue = [
+var sr = [
 	[/home-assistant\.io\/iOS/i, "Home Assistant iOS app"],
 	[/home-assistant\.io\/android/i, "Home Assistant Android app"],
 	[/home-assistant\.io\/macOS/i, "Home Assistant macOS app"]
-], We = [
+], cr = [
 	[/Edg(?:e|A|iOS)?\//, "Edge"],
 	[/OPR\//, "Opera"],
 	[/SamsungBrowser\//, "Samsung Internet"],
 	[/Firefox\/|FxiOS\//, "Firefox"],
 	[/Chrome\/|CriOS\//, "Chrome"],
 	[/Safari\//, "Safari"]
-], Ge = [
+], lr = [
 	[/iPhone|iPad|iPod/, "iOS"],
 	[/Android/, "Android"],
 	[/Windows/, "Windows"],
@@ -982,17 +989,17 @@ var Ue = [
 	[/CrOS/, "ChromeOS"],
 	[/Linux/, "Linux"]
 ];
-function Ke(e, t) {
+function ur(e, t) {
 	for (let [n, r] of e) if (n.test(t)) return r;
 	return null;
 }
 function I(e, t, n) {
-	let r = e ?? "", i = n ?? "", a = Ke(Ue, r) ?? (/Home ?Assistant\/[\d.]+/i.test(i) ? "Home Assistant app" : null);
+	let r = e ?? "", i = n ?? "", a = ur(sr, r) ?? (/Home ?Assistant\/[\d.]+/i.test(i) ? "Home Assistant app" : null);
 	if (a) return {
 		label: a,
 		kind: "app"
 	};
-	let o = Ke(We, i), s = Ke(Ge, i);
+	let o = ur(cr, i), s = ur(lr, i);
 	if (o) return {
 		label: s ? `${o} on ${s}` : o,
 		kind: "browser"
@@ -1043,37 +1050,14 @@ function L(e, t) {
 		detail: r
 	};
 }
-function qe(e) {
+function dr(e) {
 	return !!e.enforcement && (!e.enforcement.enforced || e.enforcement.partial);
 }
 // src/logic/format.ts
 function R(e) {
 	if (!e || !/^[A-Za-z]{2}$/.test(e)) return "";
-	let t = 127462, n = e.toUpperCase();
-	return String.fromCodePoint(t + n.charCodeAt(0) - 65, t + n.charCodeAt(1) - 65);
-}
-function Je(e, t) {
-	if (!e) return null;
-	let n = Date.parse(e) - t;
-	if (Number.isNaN(n)) return null;
-	if (n <= 0) return {
-		expired: !0,
-		days: 0,
-		hours: 0,
-		minutes: 0,
-		seconds: 0
-	};
-	let r = Math.floor(n / 1e3);
-	return {
-		expired: !1,
-		days: Math.floor(r / 86400),
-		hours: Math.floor(r % 86400 / 3600),
-		minutes: Math.floor(r % 3600 / 60),
-		seconds: r % 60
-	};
-}
-function Ye(e) {
-	return e.days > 0 ? `${e.days}d ${e.hours}h` : e.hours > 0 ? `${e.hours}h ${String(e.minutes).padStart(2, "0")}m` : `${e.minutes}m ${String(e.seconds).padStart(2, "0")}s`;
+	let t = e.toUpperCase();
+	return String.fromCodePoint(127462 + t.charCodeAt(0) - 65, 127462 + t.charCodeAt(1) - 65);
 }
 function z(e, t) {
 	if (!e) return "";
@@ -1083,36 +1067,17 @@ function z(e, t) {
 		timeStyle: "short"
 	}).format(n);
 }
-function Xe(e) {
-	let t = Ze(Math.max(0, ...e));
-	return {
-		ratios: e.map((e) => t === 0 ? 0 : e / t),
-		max: t
-	};
-}
-function Ze(e) {
-	if (e <= 0) return 0;
-	let t = 10 ** Math.floor(Math.log10(e));
-	for (let n of [
-		1,
-		2,
-		2.5,
-		5,
-		10
-	]) if (e <= n * t) return n * t;
-	return 10 * t;
-}
-function Qe(e, t) {
+function ei(e, t) {
 	let n = t - Date.parse(e);
 	if (Number.isNaN(n)) return "";
 	let r = Math.max(0, Math.floor(n / 1e3)), i = Math.floor(r / 86400), a = Math.floor(r % 86400 / 3600), o = Math.floor(r % 3600 / 60);
 	return i > 0 ? `${i}d ${a}h` : a > 0 ? `${a}h ${String(o).padStart(2, "0")}m` : o > 0 ? `${o}m` : `${r}s`;
 }
-function $e(e, t) {
+function ti(e, t) {
 	let n = Date.parse(t);
-	return Number.isNaN(n) ? "" : Qe(e, n);
+	return Number.isNaN(n) ? "" : ei(e, n);
 }
-function et(e, t) {
+function ni(e, t) {
 	return `${e}-${t.toISOString().slice(0, 19).replace(/[:T]/g, "-")}.json`;
 }
 // src/components/drawer.ts
@@ -1204,7 +1169,7 @@ var B = class extends D {
                           ${[
 			n.user,
 			I(n.client_id, n.client_name, n.user_agent).label,
-			n.ended_at ? $e(n.connected_at, n.ended_at) : ""
+			n.ended_at ? ti(n.connected_at, n.ended_at) : ""
 		].filter(Boolean).join(" · ")}
                         </div>
                       </li>`)}
@@ -1276,7 +1241,7 @@ var B = class extends D {
 };
 P([k({ attribute: !1 })], B.prototype, "ctx", void 0), P([k()], B.prototype, "ip", void 0), P([k({ type: Number })], B.prototype, "revision", void 0), P([A()], B.prototype, "data", void 0), P([j("dialog")], B.prototype, "dialog", void 0), B = P([O("bg-drawer")], B);
 // src/components/toast.ts
-var tt = class extends D {
+var ri = class extends D {
 	constructor(...e) {
 		super(...e), this.current = null;
 	}
@@ -1329,8 +1294,8 @@ var tt = class extends D {
     `];
 	}
 };
-P([A()], tt.prototype, "current", void 0), tt = P([O("bg-toast")], tt);
-var nt = {
+P([A()], ri.prototype, "current", void 0), ri = P([O("bg-toast")], ri);
+var ii = {
 	title: "Ban Guard",
 	tabs: {
 		overview: "Overview",
@@ -1637,8 +1602,10 @@ var nt = {
 			}
 		}
 	}
-}, rt = { en: nt };
-function it(e, t) {
+}, 
+// src/logic/i18n.ts
+ai = { en: ii };
+function oi(e, t) {
 	let n = e;
 	for (let e of t.split(".")) {
 		if (n === void 0 || typeof n == "string") return;
@@ -1646,21 +1613,8 @@ function it(e, t) {
 	}
 	return typeof n == "string" ? n : void 0;
 }
-function at(e) {
-	if (!e) return "en";
-	if (e in rt) return e;
-	let t = e.split("-")[0] ?? "en";
-	return t in rt ? t : "en";
-}
-function ot(e) {
-	let t = rt[at(e)] ?? nt;
-	return (e, n) => {
-		let r = it(t, e) ?? it(nt, e) ?? e;
-		return n ? r.replace(/\{(\w+)\}/g, (e, t) => t in n ? String(n[t]) : e) : r;
-	};
-}
 // src/views/activity.ts
-var st = [
+var si = [
 	"login",
 	"failed_login",
 	"allowlisted_failure",
@@ -1671,7 +1625,7 @@ var st = [
 	"allow",
 	"disallow",
 	"refused"
-], V = 100, ct = 1e3, lt = {
+], V = 100, ci = 1e3, li = {
 	login: "good",
 	failed_login: "warn",
 	allowlisted_failure: "warn",
@@ -1701,7 +1655,7 @@ var st = [
 		}
 	}
 	onEntry(e) {
-		this.live ? (this.filter === "all" || e.type === this.filter) && (this.entries = [e, ...this.entries ?? []].slice(0, ct)) : this.buffered.push(e);
+		this.live ? (this.filter === "all" || e.type === this.filter) && (this.entries = [e, ...this.entries ?? []].slice(0, ci)) : this.buffered.push(e);
 	}
 	types() {
 		return this.filter === "all" ? void 0 : [this.filter];
@@ -1733,7 +1687,7 @@ var st = [
 	toggleLive() {
 		if (this.live = !this.live, this.live && this.buffered.length) {
 			let e = this.buffered.filter((e) => this.filter === "all" || e.type === this.filter).reverse();
-			this.entries = [...e, ...this.entries ?? []].slice(0, ct), this.buffered = [];
+			this.entries = [...e, ...this.entries ?? []].slice(0, ci), this.buffered = [];
 		}
 	}
 	render() {
@@ -1745,7 +1699,7 @@ var st = [
 		}}
       >
         <option value="all">${e("activity.all")}</option>
-        ${st.map((t) => x`<option value=${t} ?selected=${this.filter === t}>
+        ${si.map((t) => x`<option value=${t} ?selected=${this.filter === t}>
               ${e(`activity.types.${t}`)}
             </option>`)}
       </select>
@@ -1780,7 +1734,7 @@ var st = [
             ${this.entries.map((n) => x`<tr>
                 <td class="time">${z(n.ts, t)}</td>
                 <td>
-                  <span class="chip ${lt[n.type] ?? ""}">${e(`activity.types.${n.type}`)}</span>
+                  <span class="chip ${li[n.type] ?? ""}">${e(`activity.types.${n.type}`)}</span>
                 </td>
                 <td>
                   <button
@@ -1851,62 +1805,39 @@ var st = [
 };
 P([k({ attribute: !1 })], H.prototype, "ctx", void 0), P([A()], H.prototype, "entries", void 0), P([A()], H.prototype, "filter", void 0), P([A()], H.prototype, "live", void 0), P([A()], H.prototype, "more", void 0), H = P([O("bg-activity")], H);
 // src/logic/ip.ts
-var ut = "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)", dt = RegExp(`^${ut}(\\.${ut}){3}$`), ft = /^(?=.{1,253}$)(?!-)[a-z0-9-]{1,63}(?<!-)(\.(?!-)[a-z0-9-]{1,63}(?<!-))*\.?$/i;
-function pt(e) {
-	return dt.test(e);
+var ui = "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)", di = RegExp(`^${ui}(\\.${ui}){3}$`), ea = /^(?=.{1,253}$)(?!-)[a-z0-9-]{1,63}(?<!-)(\.(?!-)[a-z0-9-]{1,63}(?<!-))*\.?$/i;
+function ta(e) {
+	return di.test(e);
 }
-function mt(e) {
+function na(e) {
 	let t = e.split("%")[0] ?? "";
 	if (!/^[0-9a-f:.]+$/i.test(t) || !t.includes(":") || t.includes(":::") || /^:[^:]/.test(t) || /[^:]:$/.test(t)) return !1;
 	let n = t.split("::").length - 1;
 	if (n > 1) return !1;
 	let r = t.split(":"), i = r[r.length - 1] ?? "", a = 8;
 	if (i.includes(".")) {
-		if (!pt(i)) return !1;
+		if (!ta(i)) return !1;
 		r = r.slice(0, -1), a = 6;
 	}
 	if (n === 0) return r.length === a && r.every((e) => /^[0-9a-f]{1,4}$/i.test(e));
 	let o = r.filter((e) => e !== "");
 	return o.length < a && o.every((e) => /^[0-9a-f]{1,4}$/i.test(e));
 }
-function ht(e) {
-	return pt(e) || mt(e);
+function ra(e) {
+	return ta(e) || na(e);
 }
-function gt(e) {
-	let [t, n, ...r] = e.split("/");
-	if (r.length || t === void 0 || n === void 0 || !/^\d{1,3}$/.test(n)) return !1;
-	let i = Number(n);
-	return pt(t) ? i <= 32 : mt(t) ? i <= 128 : !1;
-}
-function _t(e) {
+function ia(e) {
 	let t = e.trim();
-	return ht(t) || gt(t);
+	return ra(t) || function(e) {
+		let [t, n, ...r] = e.split("/");
+		if (r.length || t === void 0 || n === void 0 || !/^\d{1,3}$/.test(n)) return !1;
+		let i = Number(n);
+		return ta(t) ? i <= 32 : na(t) ? i <= 128 : !1;
+	}(t);
 }
-function vt(e) {
-	let t = e.trim();
-	return ft.test(t) && !ht(t) && /[a-z]/i.test(t);
-}
-function yt(e) {
-	return _t(e) || vt(e);
-}
-function bt(e) {
-	return [...new Set(e.split(/[\s,;]+/).map((e) => e.trim()).filter(Boolean))];
-}
-var xt = /^(\d+)\s*([smhdw])$/i;
-function St(e) {
-	let t = e.trim().toLowerCase();
-	if ([
-		"permanent",
-		"perm",
-		"forever",
-		"never",
-		"0"
-	].includes(t)) return !0;
-	let n = xt.exec(t);
-	return n !== null && Number(n[1]) > 0;
-}
+var aa = /^(\d+)\s*([smhdw])$/i, 
 // src/views/allowlist.ts
-var U = class extends D {
+U = class extends D {
 	constructor(...e) {
 		super(...e), this.revision = 0, this.requesterIp = null, this.entries = null, this.adding = !1, this.value = "", this.comment = "", this.formError = "", this.busy = !1;
 	}
@@ -1926,7 +1857,10 @@ var U = class extends D {
 	async submit(e) {
 		e.preventDefault();
 		let { t } = this.ctx, n = this.value.trim();
-		if (!yt(n)) this.formError = t("allowlist.invalid", { value: n });
+		if (!(ia(n) || function(e) {
+			let t = e.trim();
+			return ea.test(t) && !ra(t) && /[a-z]/i.test(t);
+		}(n))) this.formError = t("allowlist.invalid", { value: n });
 		else {
 			this.busy = !0;
 			try {
@@ -2067,25 +2001,6 @@ var U = class extends D {
 	}
 };
 P([k({ attribute: !1 })], U.prototype, "ctx", void 0), P([k({ type: Number })], U.prototype, "revision", void 0), P([k()], U.prototype, "requesterIp", void 0), P([A()], U.prototype, "entries", void 0), P([A()], U.prototype, "adding", void 0), P([A()], U.prototype, "value", void 0), P([A()], U.prototype, "comment", void 0), P([A()], U.prototype, "formError", void 0), P([A()], U.prototype, "busy", void 0), U = P([O("bg-allowlist")], U);
-// src/logic/backup.ts
-function Ct(e) {
-	let t;
-	try {
-		t = JSON.parse(e);
-	} catch {
-		return {
-			ok: !1,
-			error: "invalid_json"
-		};
-	}
-	return typeof t != "object" || !t || Array.isArray(t) || t.format !== "ban_guard" ? {
-		ok: !1,
-		error: "not_backup"
-	} : {
-		ok: !0,
-		data: t
-	};
-}
 // src/views/backup.ts
 var W = class extends D {
 	constructor(...e) {
@@ -2094,7 +2009,7 @@ var W = class extends D {
 	async exportBackup() {
 		try {
 			let e = await this.ctx.api.exportBackup(), t = new Blob([JSON.stringify(e, null, 2)], { type: "application/json" }), n = URL.createObjectURL(t), r = document.createElement("a");
-			r.href = n, r.download = et("ban_guard", /* @__PURE__ */ new Date()), r.click(), URL.revokeObjectURL(n);
+			r.href = n, r.download = ni("ban_guard", /* @__PURE__ */ new Date()), r.click(), URL.revokeObjectURL(n);
 		} catch (e) {
 			this.ctx.error(e);
 		}
@@ -2102,7 +2017,26 @@ var W = class extends D {
 	async onFile(e) {
 		let { t } = this.ctx, n = e.target.files?.[0];
 		if (this.preview = null, this.error = "", !n) return;
-		let r = Ct(await n.text());
+		let r = (
+		// src/logic/backup.ts
+		function(e) {
+			let t;
+			try {
+				t = JSON.parse(e);
+			} catch {
+				return {
+					ok: !1,
+					error: "invalid_json"
+				};
+			}
+			return typeof t != "object" || !t || Array.isArray(t) || t.format !== "ban_guard" ? {
+				ok: !1,
+				error: "not_backup"
+			} : {
+				ok: !0,
+				data: t
+			};
+		})(await n.text());
 		if (!r.ok) this.error = t(`backup.${r.error}`);
 		else {
 			this.data = r.data;
@@ -2205,33 +2139,13 @@ var W = class extends D {
 };
 P([k({ attribute: !1 })], W.prototype, "ctx", void 0), P([A()], W.prototype, "data", void 0), P([A()], W.prototype, "preview", void 0), P([A()], W.prototype, "includeSettings", void 0), P([A()], W.prototype, "error", void 0), P([A()], W.prototype, "busy", void 0), W = P([O("bg-backup")], W);
 // src/logic/table.ts
-var wt = {
+var oa = {
 	search: "",
 	source: "all",
 	kind: "all",
 	sort: "created_at",
 	dir: "desc"
 };
-function Tt(e, t) {
-	if (!t) return !0;
-	let n = [
-		e.ip,
-		e.reason,
-		e.country ?? "",
-		e.city ?? "",
-		e.created_by ?? ""
-	].join(" ").toLowerCase();
-	return t.toLowerCase().split(/\s+/).filter(Boolean).every((e) => n.includes(e));
-}
-function Et(e, t) {
-	switch (t) {
-		case "permanent": return e.expires_at === null;
-		case "temporary": return e.expires_at !== null;
-		case "unenforced": return qe(e);
-		case "network": return !e.single;
-		default: return !0;
-	}
-}
 function G(e) {
 	let t = e.split("/")[0] ?? e;
 	if (t.includes(".") && !t.includes(":")) return "4" + t.split(".").map((e) => e.padStart(3, "0")).join("");
@@ -2242,41 +2156,15 @@ function G(e) {
 		...a
 	].map((e) => e.padStart(4, "0")).join("");
 }
-function Dt(e, t, n) {
-	switch (n) {
-		case "ip": return G(e.ip).localeCompare(G(t.ip));
-		case "expires_at": {
-			let n = e.expires_at ? Date.parse(e.expires_at) : 1e400, r = t.expires_at ? Date.parse(t.expires_at) : 1e400;
-			return n === r ? 0 : n < r ? -1 : 1;
-		}
-		case "created_at": return Date.parse(e.created_at) - Date.parse(t.created_at);
-		case "country": return e.country === t.country ? 0 : e.country === null ? 1 : t.country === null ? -1 : e.country.localeCompare(t.country);
-		case "source": return e.source.localeCompare(t.source);
-	}
-}
-function Ot(e, t) {
-	let n = e.filter((e) => Tt(e, t.search.trim()) && (t.source === "all" || e.source === t.source) && Et(e, t.kind)), r = t.dir === "asc" ? 1 : -1;
-	return n.sort((e, n) => r * Dt(e, n, t.sort) || G(e.ip).localeCompare(G(n.ip)));
-}
-function kt(e, t) {
-	return e.sort === t ? {
-		...e,
-		dir: e.dir === "asc" ? "desc" : "asc"
-	} : {
-		...e,
-		sort: t,
-		dir: t === "ip" || t === "country" ? "asc" : "desc"
-	};
-}
 // src/views/bans.ts
-var At = [
+var sa = [
 	"all",
 	"manual",
 	"automatic",
 	"service",
 	"imported",
 	"home_assistant"
-], jt = [
+], ca = [
 	"all",
 	"permanent",
 	"temporary",
@@ -2284,7 +2172,7 @@ var At = [
 	"unenforced"
 ], K = class extends D {
 	constructor(...e) {
-		super(...e), this.revision = 0, this.bans = null, this.query = { ...wt }, this.selected = /* @__PURE__ */ new Set(), this.now = Date.now(), this.adding = !1, this.form = {
+		super(...e), this.revision = 0, this.bans = null, this.query = { ...oa }, this.selected = /* @__PURE__ */ new Set(), this.now = Date.now(), this.adding = !1, this.form = {
 			ips: "",
 			reason: "",
 			duration: "permanent"
@@ -2336,9 +2224,22 @@ var At = [
 	}
 	async submit(e) {
 		e.preventDefault();
-		let { t } = this.ctx, n = bt(this.form.ips), r = n.find((e) => !_t(e));
+		let { t } = this.ctx, n = function(e) {
+			return [...new Set(e.split(/[\s,;]+/).map((e) => e.trim()).filter(Boolean))];
+		}(this.form.ips), r = n.find((e) => !ia(e));
 		if (!n.length || r !== void 0) this.formError = t("bans.invalid_ip", { value: r ?? "" });
-		else if (!St(this.form.duration)) this.formError = t("bans.invalid_duration");
+		else if (!function(e) {
+			let t = e.trim().toLowerCase();
+			if ([
+				"permanent",
+				"perm",
+				"forever",
+				"never",
+				"0"
+			].includes(t)) return !0;
+			let n = aa.exec(t);
+			return n !== null && Number(n[1]) > 0;
+		}(this.form.duration)) this.formError = t("bans.invalid_duration");
 		else {
 			this.busy = !0, this.formError = "";
 			try {
@@ -2349,7 +2250,7 @@ var At = [
 					reason: "",
 					duration: "permanent"
 				};
-				let r = e.filter(qe);
+				let r = e.filter(dr);
 				r.length ? await this.warnUnenforced(r) : this.ctx.toast({ message: t("bans.banned", { ip: n.join(", ") }) });
 			} catch (e) {
 				this.formError = M(e, t);
@@ -2384,7 +2285,16 @@ var At = [
 		let r = this.query.sort === e;
 		return x`<th aria-sort=${r ? this.query.dir === "asc" ? "ascending" : "descending" : "none"} class=${n}>
       <button
-        @click=${() => this.query = kt(this.query, e)}
+        @click=${() => this.query = function(e, t) {
+			return e.sort === t ? {
+				...e,
+				dir: e.dir === "asc" ? "desc" : "asc"
+			} : {
+				...e,
+				sort: t,
+				dir: t === "ip" || t === "country" ? "asc" : "desc"
+			};
+		}(this.query, e)}
         aria-label=${this.ctx.t("bans.sort_by", { column: t })}
       >
         ${t}${r ? this.query.dir === "asc" ? " ▲" : " ▼" : ""}
@@ -2399,9 +2309,28 @@ var At = [
     </div>`;
 	}
 	expiry(e) {
-		let { t } = this.ctx, n = Je(e.expires_at, this.now);
+		let { t } = this.ctx, n = function(e, t) {
+			if (!e) return null;
+			let n = Date.parse(e) - t;
+			if (Number.isNaN(n)) return null;
+			if (n <= 0) return {
+				expired: !0,
+				days: 0,
+				hours: 0,
+				minutes: 0,
+				seconds: 0
+			};
+			let r = Math.floor(n / 1e3);
+			return {
+				expired: !1,
+				days: Math.floor(r / 86400),
+				hours: Math.floor(r % 86400 / 3600),
+				minutes: Math.floor(r % 3600 / 60),
+				seconds: r % 60
+			};
+		}(e.expires_at, this.now);
 		return n ? n.expired ? x`<span class="chip">${t("common.expired")}</span>` : x`<span class="chip warn" title=${z(e.expires_at, this.ctx.language)}>
-      ${Ye(n)}
+      ${n.days > 0 ? `${n.days}d ${n.hours}h` : n.hours > 0 ? `${n.hours}h ${String(n.minutes).padStart(2, "0")}m` : `${n.minutes}m ${String(n.seconds).padStart(2, "0")}s`}
     </span>` : x`<span class="chip">${t("common.permanent")}</span>`;
 	}
 	renderDialog() {
@@ -2475,7 +2404,39 @@ var At = [
 	render() {
 		let { t: e, language: t } = this.ctx;
 		if (this.bans === null) return x`<p class="muted">${e("common.loading")}</p>`;
-		let n = Ot(this.bans, this.query), r = n.length > 0 && n.every((e) => this.selected.has(e.ip)), i = x`<div class="row toolbar">
+		let n = function(e, t) {
+			let n = e.filter((e) => function(e, t) {
+				if (!t) return !0;
+				let n = [
+					e.ip,
+					e.reason,
+					e.country ?? "",
+					e.city ?? "",
+					e.created_by ?? ""
+				].join(" ").toLowerCase();
+				return t.toLowerCase().split(/\s+/).filter(Boolean).every((e) => n.includes(e));
+			}(e, t.search.trim()) && (t.source === "all" || e.source === t.source) && function(e, t) {
+				switch (t) {
+					case "permanent": return e.expires_at === null;
+					case "temporary": return e.expires_at !== null;
+					case "unenforced": return dr(e);
+					case "network": return !e.single;
+					default: return !0;
+				}
+			}(e, t.kind)), r = t.dir === "asc" ? 1 : -1;
+			return n.sort((e, n) => r * function(e, t, n) {
+				switch (n) {
+					case "ip": return G(e.ip).localeCompare(G(t.ip));
+					case "expires_at": {
+						let n = e.expires_at ? Date.parse(e.expires_at) : 1e400, r = t.expires_at ? Date.parse(t.expires_at) : 1e400;
+						return n === r ? 0 : n < r ? -1 : 1;
+					}
+					case "created_at": return Date.parse(e.created_at) - Date.parse(t.created_at);
+					case "country": return e.country === t.country ? 0 : e.country === null ? 1 : t.country === null ? -1 : e.country.localeCompare(t.country);
+					case "source": return e.source.localeCompare(t.source);
+				}
+			}(e, n, t.sort) || G(e.ip).localeCompare(G(n.ip)));
+		}(this.bans, this.query), r = n.length > 0 && n.every((e) => this.selected.has(e.ip)), i = x`<div class="row toolbar">
       <input
         type="search"
         class="search"
@@ -2494,7 +2455,7 @@ var At = [
 			source: e.target.value
 		}}
       >
-        ${At.map((t) => x`<option value=${t} ?selected=${this.query.source === t}>
+        ${sa.map((t) => x`<option value=${t} ?selected=${this.query.source === t}>
               ${e(`bans.source_${t}`)}
             </option>`)}
       </select>
@@ -2505,7 +2466,7 @@ var At = [
 			kind: e.target.value
 		}}
       >
-        ${jt.map((t) => x`<option value=${t} ?selected=${this.query.kind === t}>
+        ${ca.map((t) => x`<option value=${t} ?selected=${this.query.kind === t}>
               ${e(`bans.kind_${t}`)}
             </option>`)}
       </select>
@@ -2671,20 +2632,37 @@ var q = class extends D {
 		return r ? x`<button class="card stat" @click=${() => this.ctx.navigate(r)}>${i}</button>` : x`<div class="card stat">${i}</div>`;
 	}
 	chart(e) {
-		let { t, language: n } = this.ctx, r = e.failed_logins_7d, { ratios: i } = Xe(r.map((e) => e.count)), a = 340 / r.length, o = new Intl.DateTimeFormat(n, { weekday: "short" });
+		let { t, language: n } = this.ctx, r = e.failed_logins_7d, { ratios: i } = function(e) {
+			let t = function(e) {
+				if (e <= 0) return 0;
+				let t = 10 ** Math.floor(Math.log10(e));
+				for (let n of [
+					1,
+					2,
+					2.5,
+					5,
+					10
+				]) if (e <= n * t) return n * t;
+				return 10 * t;
+			}(Math.max(0, ...e));
+			return {
+				ratios: e.map((e) => t === 0 ? 0 : e / t),
+				max: t
+			};
+		}(r.map((e) => e.count)), a = 340 / r.length, o = new Intl.DateTimeFormat(n, { weekday: "short" });
 		return x`<figure>
       <svg viewBox="0 0 ${340} ${164}" role="img" aria-label=${t("overview.chart_title")}>
         <line x1="0" y1=${140} x2=${340} y2=${140} class="axis"></line>
         ${r.map((e, n) => {
 			let r = Math.max((i[n] ?? 0) * 140, e.count ? 2 : 0), s = n * a + a * .2;
-			return Te`<g>
+			return en`<g>
             <title>${t("overview.chart_label", {
 				date: e.date,
 				count: e.count
 			})}</title>
             <rect x=${s} y=${140 - r} width=${a * .6} height=${r} rx="3" class="bar"></rect>
             <text x=${s + a * .3} y=${156} class="tick">${o.format(/* @__PURE__ */ new Date(`${e.date}T12:00:00`))}</text>
-            ${e.count ? Te`<text x=${s + a * .3} y=${140 - r - 4} class="count">${e.count}</text>` : C}
+            ${e.count ? en`<text x=${s + a * .3} y=${140 - r - 4} class="count">${e.count}</text>` : C}
           </g>`;
 		})}
       </svg>
@@ -2919,7 +2897,7 @@ var J = 100, Y = class extends D {
                       </td>
                       <td class="time">${z(n.connected_at, t)}</td>
                       <td class="duration">
-                        ${n.ended_at ? $e(n.connected_at, n.ended_at) : ""}
+                        ${n.ended_at ? ti(n.connected_at, n.ended_at) : ""}
                       </td>
                       <td class="ended" title=${z(n.ended_at, t)}>
                         ${this.ending(n)}
@@ -3175,7 +3153,7 @@ var X = class extends D {
                       ${r.label || e("common.unknown")}
                     </td>
                     <td class="time" title=${z(n.connected_at, t)}>
-                      ${e("sessions.for", { time: Qe(n.connected_at, this.now) })}
+                      ${e("sessions.for", { time: ei(n.connected_at, this.now) })}
                     </td>
                     <td class="act">${this.actions(n)}</td>
                   </tr>`;
@@ -3415,7 +3393,18 @@ var Q = [
 	willUpdate(e) {
 		if (!e.has("hass") || !this.hass) return;
 		let t = this.hass.locale?.language ?? this.hass.language ?? "en", n = this.api === null;
-		(n || t !== this.language) && (this.language = t, this.api ??= new Ve(this.hass), this.ctx = this.makeCtx(this.api, ot(t))), n && (this.subscribe(), this.loadSettings());
+		(n || t !== this.language) && (this.language = t, this.api ??= new ar(this.hass), this.ctx = this.makeCtx(this.api, function(e) {
+			let t = ai[function(e) {
+				if (!e) return "en";
+				if (e in ai) return e;
+				let t = e.split("-")[0] ?? "en";
+				return t in ai ? t : "en";
+			}(e)] ?? ii;
+			return (e, n) => {
+				let r = oi(t, e) ?? oi(ii, e) ?? e;
+				return n ? r.replace(/\{(\w+)\}/g, (e, t) => t in n ? String(n[t]) : e) : r;
+			};
+		}(t))), n && (this.subscribe(), this.loadSettings());
 	}
 	makeCtx(e, t) {
 		return {
