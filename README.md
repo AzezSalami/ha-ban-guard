@@ -82,6 +82,8 @@ GeoIP data is provided by [DB-IP.com](https://db-ip.com) under [CC BY 4.0](https
 
 [![Import blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FAzezSalami%2Fha-ban-guard%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fban_guard%2Fnotify_mobile.yaml)
 
+Pick one or more phones with the companion app from the list. To use another target, such as a notify group, enter its service name in the optional field.
+
 The blueprint is [`blueprints/automation/ban_guard/notify_mobile.yaml`](blueprints/automation/ban_guard/notify_mobile.yaml). The `ban_guard_event` event data looks like this:
 
 ```yaml

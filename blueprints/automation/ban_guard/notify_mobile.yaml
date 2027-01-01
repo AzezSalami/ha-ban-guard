@@ -2,15 +2,27 @@ blueprint:
   name: Ban Guard – mobile notifications
   description: >
     Forward Ban Guard events (bans, repeated failed logins, failed logins from
-    allowlisted addresses) to a mobile app notify service, with actionable
+    allowlisted addresses) to one or more phones, with actionable
     "Unban" and "Allowlist" buttons. The buttons call Ban Guard's admin-only
     actions as this automation, so only install this for devices you trust.
   domain: automation
   source_url: https://github.com/AzezSalami/ha-ban-guard/blob/main/blueprints/automation/ban_guard/notify_mobile.yaml
   input:
+    notify_devices:
+      name: Phones to notify
+      description: Devices with the Home Assistant companion app.
+      default: []
+      selector:
+        device:
+          multiple: true
+          filter:
+            - integration: mobile_app
     notify_service:
-      name: Notify service
-      description: For example notify.mobile_app_my_phone
+      name: Other notify service (optional)
+      description: >
+        Only needed for a target that is not in the list above, such as a notify
+        group. For example notify.family
+      default: ""
       selector:
         text:
     event_types:
@@ -34,7 +46,23 @@ max: 20
 
 variables:
   event_types: !input event_types
+  notify_devices: !input notify_devices
   notify_service: !input notify_service
+  # The companion app's notify service is named after the name the phone registered
+  # with, which is the device's original name even if it was renamed in HA.
+  # Deleted and disabled phones have no such service, so they are skipped.
+  notify_targets: >
+    {% set ns = namespace(targets=[]) %}
+    {% for device in notify_devices %}
+      {% set name = device_attr(device, 'name') %}
+      {% if name and not device_attr(device, 'disabled_by') %}
+        {% set ns.targets = ns.targets + ['notify.' ~ ('mobile_app_' ~ name) | slugify] %}
+      {% endif %}
+    {% endfor %}
+    {% if notify_service | trim %}
+      {% set ns.targets = ns.targets + [notify_service | trim] %}
+    {% endif %}
+    {{ ns.targets | unique | list }}
 
 trigger:
   - platform: event
@@ -67,22 +95,26 @@ action:
                 unban: "Ban lifted"
                 repeated_failures: "Repeated failed logins"
                 allowlisted_failure: "Failed login from allowlisted address"
-          - service: "{{ notify_service }}"
-            data:
-              title: "Ban Guard: {{ titles[kind] | default(kind) }}"
-              message: >
-                {{ ip }}{% if trigger.event.data.reason is defined and trigger.event.data.reason %}
-                – {{ trigger.event.data.reason }}{% endif %}{% if trigger.event.data.count is defined %}
-                ({{ trigger.event.data.count }} attempts){% endif %}
-              data:
-                tag: "ban_guard_{{ ip | replace(':', '_') | replace('/', '_') }}"
-                actions: >
-                  {% if kind == 'ban' %}
-                  [{"action": "BAN_GUARD_UNBAN|{{ ip }}", "title": "Unban"},
-                   {"action": "BAN_GUARD_ALLOW|{{ ip }}", "title": "Unban and allowlist"}]
-                  {% elif kind == 'repeated_failures' %}
-                  [{"action": "BAN_GUARD_ALLOW|{{ ip }}", "title": "Allowlist"}]
-                  {% else %}[]{% endif %}
+          - repeat:
+              for_each: "{{ notify_targets }}"
+              sequence:
+                - service: "{{ repeat.item }}"
+                  continue_on_error: true # one failed send must not block the others
+                  data:
+                    title: "Ban Guard: {{ titles[kind] | default(kind) }}"
+                    message: >
+                      {{ ip }}{% if trigger.event.data.reason is defined and trigger.event.data.reason %}
+                      – {{ trigger.event.data.reason }}{% endif %}{% if trigger.event.data.count is defined %}
+                      ({{ trigger.event.data.count }} attempts){% endif %}
+                    data:
+                      tag: "ban_guard_{{ ip | replace(':', '_') | replace('/', '_') }}"
+                      actions: >
+                        {% if kind == 'ban' %}
+                        [{"action": "BAN_GUARD_UNBAN|{{ ip }}", "title": "Unban"},
+                         {"action": "BAN_GUARD_ALLOW|{{ ip }}", "title": "Unban and allowlist"}]
+                        {% elif kind == 'repeated_failures' %}
+                        [{"action": "BAN_GUARD_ALLOW|{{ ip }}", "title": "Allowlist"}]
+                        {% else %}[]{% endif %}
       - conditions: "{{ trigger.id == 'action' }}"
         sequence:
           - variables:
